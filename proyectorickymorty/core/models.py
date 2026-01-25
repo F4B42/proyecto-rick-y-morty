@@ -8,13 +8,22 @@ class Location(models.Model):
         max_length=50,
         verbose_name="Nombre"
     )
-    type = models.CharField(
+    # Before this was type but it was changed to location_type to avoid using the reserved word type
+    location_type = models.CharField(
         max_length=50,
         verbose_name="Tipo"
     )
     dimension = models.CharField(
         max_length=50,
         verbose_name="Dimensión"
+    )
+
+    # Auxiliaries
+    api_id = models.IntegerField(
+        verbose_name="ID en la API",
+        editable=False,
+        null=True,
+        blank=True
     )
 
     # Relationships
@@ -37,11 +46,19 @@ class Episode(models.Model):
         verbose_name="Episodio"
     )
     air_date = models.DateField(verbose_name="Fecha de emisión")
-    episode = models.CharField(
+    episode_code = models.CharField(
         max_length=10,
         verbose_name="Código"
     )
     
+    # Auxiliaries
+    api_id = models.IntegerField(
+        verbose_name="ID en la API",
+        editable=False,
+        null=True,
+        blank=True
+    )
+
     # Relationships
     # ManyToMany
     # Deprecated due to circular dependencies
@@ -53,4 +70,4 @@ class Episode(models.Model):
         ordering = ['id']
     
     def __str__(self):
-        return f"{self.episode} - {self.name}"
+        return f"{self.episode_code} - {self.name}"

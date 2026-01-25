@@ -4,17 +4,17 @@ from core.models import Location, Episode
 
 # Create your models here.
 class Character (models.Model):
-    STATUS_CHOICES = {
-        "A": "Vivo",
-        "D": "Muerto",
-        "u": "desconocido"
-    }
-    GENDER_CHOICES = {
-        "F": "Femenino",
-        "M": "Masculino",
-        "G": "Sin Género",
-        "u": "desconocido"
-    }
+    STATUS_CHOICES = (
+        ("A", "Vivo"),
+        ("D", "Muerto"),
+        ("u", "desconocido")
+    )
+    GENDER_CHOICES = (
+        ("F", "Femenino"),
+        ("M", "Masculino"),
+        ("G", "Sin Género"),
+        ("u", "desconocido")
+    )
     
     name = models.CharField(
         max_length=100,
@@ -33,18 +33,27 @@ class Character (models.Model):
     subspecies = models.CharField(
         max_length=50,
         verbose_name="Subespecie",
-        blank=True
+        blank=True,
+        null=True
     )
     gender = models.CharField(
-        max_length=50,
+        max_length=1,
         choices=GENDER_CHOICES,
         verbose_name="Género"
     )
-    image = models.ImageField(
+    image = models.URLField(
+        max_length=250,
         verbose_name="Imagen",
-        upload_to="characters",
         blank=True,
         null=True
+    )
+
+    # Auxiliaries
+    api_id = models.IntegerField(
+        verbose_name="ID en la API",
+        editable=False,
+        null=True,
+        blank=True
     )
 
     # Relationships

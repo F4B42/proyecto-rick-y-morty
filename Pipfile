@@ -9,6 +9,7 @@ pillow = "*"
 pylint = "*"
 pylint-django = "*"
 pylint-celery = "*"
+requests = "*"
 
 [dev-packages]
 

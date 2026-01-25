@@ -21,7 +21,7 @@ class Migration(migrations.Migration):
                 ('status', models.CharField(choices=[('A', 'Vivo'), ('D', 'Muerto'), ('u', 'desconocido')], max_length=1, verbose_name='Estatus')),
                 ('species', models.CharField(max_length=50, verbose_name='Especie')),
                 ('subspecies', models.CharField(blank=True, max_length=50, verbose_name='Subespecie')),
-                ('gender', models.CharField(choices=[('F', 'Femenino'), ('M', 'Masculino'), ('G', 'Sin Género'), ('u', 'desconocido')], max_length=50, verbose_name='Género')),
+                ('gender', models.CharField(choices=[('F', 'Femenino'), ('M', 'Masculino'), ('G', 'Sin Género'), ('u', 'desconocido')], max_length=1, verbose_name='Género')),
                 ('image', models.ImageField(blank=True, null=True, upload_to='characters', verbose_name='Imagen')),
                 ('episodes', models.ManyToManyField(related_name='get_characters_on_episode', to='core.episode', verbose_name='Episodios')),
                 ('location', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='get_characters_on_location', to='core.location', verbose_name='Ubicación')),

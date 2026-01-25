@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+    <h1>Panel de Control Interdimensional</h1>
+    <form method="POST" action="">
+       {% csrf_token %}
+        <div class="actions-bar">
+            <button id="btn-load" type="submit" class="btn-portal">Cargar Personajes</button>
+        </div>
+    </form>
+    <div class="character-grid">
+        {% for character in characters %}
+            <article class="card">
+                <h3>{{character.name}}.</h3>
+                <img src="{{character.image}}" alt="{{character.name}}">
+                <div class="button-group">
+                    <button class="btn edit">Editar</button>
+                    <button class="btn delete">Eliminar</button>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+    {% load static %}
+    <script src="{% static 'characters/js/main.js' %}"></script>
+{% endblock %}
