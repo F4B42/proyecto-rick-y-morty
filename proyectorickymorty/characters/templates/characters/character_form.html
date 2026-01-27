@@ -1,0 +1,68 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'characters/css/character_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="detail-container form-container">
+        <div class="top-bar">
+            <a href="javascript:history.back()" class="btn-back">← Abortar Modificación</a>
+        </div>
+
+        <header class="form-header">
+            <h1>Manipulador de ADN: {{ character.name|default:"Nuevo Sujeto" }}</h1>
+            <p class="subtitle">Modifica los parámetros del sujeto en la base de datos.</p>
+        </header>
+
+        <form method="post" enctype="multipart/form-data" class="rick-form">
+            {% csrf_token %}
+            <div class="form-main-layout">
+                <div class="current-image-preview">
+                    <label>Biometría Actual</label>
+                    {% if character.image_file %}
+                        <img src="{{ character.image_file.url }}" id="img-preview">
+                    {% elif character.image_url %}
+                        <img src="{{ character.image_url }}" id="img-preview">
+                    {% else %}
+                        <div class="no-image">Sin Registro Visual</div>
+                    {% endif %}
+                </div>
+            
+
+                <div class="form-grid">
+                    {% for field in form %}
+                        <div class="form-group {% if field.name == 'image' %} file-input-group {% endif %}">
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                {% if not field.field.required %}<span class="optional"> (Opcional)</span>{% endif %}
+                            </label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="error-msg">{{ field.errors }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-action edit-btn">
+                    Guardar Cambios Genéticos
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const imageInput = document.querySelector('input[type="file"]');
+        if (imageInput) {
+            imageInput.onchange = evt => {
+                const [file] = imageInput.files;
+                if (file) {
+                    document.getElementById('img-preview').src = URL.createObjectURL(file);
+                }
+            }
+        }
+    </script>
+{% endblock %}

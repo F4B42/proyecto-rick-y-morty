@@ -1,0 +1,105 @@
+{% extends 'core/base.html' %}
+
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'characters/css/character_styles.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="detail-container">
+        <div class="top-bar">
+            <a href="{% url 'home' %}" class="btn-back">← Volver al Multiverso</a>
+            
+            <div class="admin-actions">
+                <a href="{% url 'character_update' character.id %}" class="btn-action edit-btn">
+                    <span class="icon">✎</span> Editar Sujeto
+                </a>
+                <button class="btn-action delete-btn" onclick="confirmDelete()">
+                    <span class="icon">🗑</span> Eliminar del Registro
+                </button>
+                
+                <form id="delete-form" action="{% url 'character_delete' character.id %}" method="POST" style="display: none;">
+                    {% csrf_token %}
+                </form>
+            </div>
+        </div>
+
+        <section class="profile-header">
+            <div class="profile-image">
+                {% if character.image_file %}
+                    <img src="{{character.image_file.url}}" alt="{{character.name}}">
+                {% else %}
+                    <img src="{{character.image_url}}" alt="{{character.name}}">
+                {% endif %}
+                <span class="status-badge-container {{ character.get_status_display|lower }}">
+                    <span class="status-dot"></span> 
+                    <span class="status-text">{{ character.get_status_display }}</span>
+                </span>
+            </div>
+            
+            <div class="profile-info">
+                <h1>{{ character.name }}</h1>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Especie:</span>
+                        <span class="value">{{ character.species }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Género:</span>
+                        <span class="value">{{ character.get_gender_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Origen:</span>
+                        {% if character.origin %}
+                            <span class="value">{{ character.origin.name }}</span>
+                            {% if character.location.location_type %}
+                                <span class="label">Tipo:</span>
+                                <span class="value">{{ character.origin.location_type }}</span>
+                            {% endif %}
+                            <span class="label">Dimensión:</span>
+                            <span class="value">{{ character.origin.dimension }}</span>
+                        {% else %}
+                            <span class="unknown-text">Desconocido</span>
+                        {% endif %}
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Ubicación Actual:</span>
+                        {% if character.location %}
+                            <span class="value">{{ character.location.name }}</span>
+                            {% if character.location.location_type %}
+                                <span class="label">Tipo:</span>
+                                <span class="value">{{ character.location.location_type }}</span>
+                            {% endif %}
+                            <span class="label">Dimensión:</span>
+                            <span class="value">{{ character.location.dimension }}</span>
+                        {% else %}
+                            <span class="unknown-text">Desconocido</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="episodes-section">
+            <h2>Registro de Avistamientos (Episodios)</h2>
+            <div class="episodes-container">
+                {% for episode in character.episodes.all %}
+                    <div class="episode-tag">
+                        <span class="ep-code">{{ episode.episode_code }}</span>
+                        <span class="ep-name">{{ episode.name }}</span>
+                    </div>
+                {% empty %}
+                    <p>Este sujeto no ha sido visto en ningún episodio registrado.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function confirmDelete() {
+            if (confirm("¿Estás seguro de que quieres eliminar a este personaje? Esta acción es irreversible en esta dimensión.")) {
+                document.getElementById('delete-form').submit();
+            }
+        }
+    </script>
+{% endblock %}

@@ -1,5 +1,8 @@
 {% extends 'core/base.html' %}
 {% load static %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'characters/css/home_styles.css' %}">
+{% endblock %}
 {% block content %}
     <h1>Panel de Control Interdimensional</h1>
     <form method="POST" action="">
@@ -11,15 +14,25 @@
     <div class="character-grid">
         {% for character in characters %}
             <article class="card">
-                <h3>{{character.name}}.</h3>
-                <img src="{{character.image}}" alt="{{character.name}}">
+                <h3>{{character.name}}</h3>
+                <a href="{% url 'character' character.id character.name|slugify %}">
+                    <div class="card-image-container">
+                        {% if character.image_file %}
+                            <img src="{{character.image_file.url}}" alt="{{character.name}}">
+                        {% else %}
+                            <img src="{{character.image_url}}" alt="{{character.name}}">
+                        {% endif %}
+                    </div>
+                </a>
                 <div class="button-group">
-                    <button class="btn edit">Editar</button>
-                    <button class="btn delete">Eliminar</button>
+                    <a href="{% url 'character_update' character.id %}" class="btn edit">Editar</a>
+                    <form action="{% url 'character_delete' character.id %}" method="POST" style="display: inline;" onsubmit="return confirm('¿Eliminar a este sujeto de la base de datos multidimensional?')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn delete">Eliminar</button>
+                    </form>
                 </div>
             </article>
         {% endfor %}
     </div>
-    {% load static %}
     <script src="{% static 'characters/js/main.js' %}"></script>
 {% endblock %}

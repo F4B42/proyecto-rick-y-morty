@@ -54,7 +54,7 @@ def load_characters(limit: int = 150):
                     "species": c["species"],
                     "subspecies": c.get("type") or None,
                     "gender": GENDER_MAP.get(c.get("gender"), "u"),
-                    "image": c.get("image") or None,
+                    "image_url": c.get("image") or None,
                 }
            )
             

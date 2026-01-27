@@ -9,21 +9,29 @@
     {% load static %}
 
     <link rel="stylesheet" href="{% static 'core/css/styles.css'%}">
+    {% block extra_css %}{% endblock %}
 </head>
 <body>
 
     <nav class="navbar">
-        <div class="logo">Wubba Lubba Dub Dub</div>
+        <div><a class="logo" href="{% url 'home' %}">Inicio</a></div>
         <ul class="nav-links">
-            <li><a href="#">Inicio</a></li>
-            <li><a href="#">Agregar Personaje</a></li>
-            <li><a href="#" class="login-btn">Login</a></li>
+            <li><a href="{% url 'character_create' %}">Agregar Personaje</a></li>
+            <!--<li><a href="#" class="login-btn">Login</a></li>-->
         </ul>
     </nav>
 
     <main class="container">
+        {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{message}}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
-
 </body>
 </html>

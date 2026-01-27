@@ -1,4 +1,4 @@
-/* Variables de color */
+/* Variables de color - SE QUEDAN (Las usan todos) */
 :root {
     --portal-green: #97ce4c;
     --dark-bg: #202329;
@@ -15,7 +15,7 @@ body {
     padding: 0;
 }
 
-/* Navbar */
+/* Navbar - SE QUEDA (Está en base.html) */
 .navbar {
     background-color: #1a1a1a;
     display: flex;
@@ -42,102 +42,47 @@ body {
     color: var(--portal-green);
 }
 
-.login-btn {
-    border: 1px solid var(--portal-green);
-    padding: 5px 15px;
-    border-radius: 5px;
+.logo {
+    color: var(--portal-green);
+    text-decoration: none;
 }
 
-/* Grid de Personajes */
+/* Contenedor Principal - SE QUEDA (Está en base.html) */
 .container {
     padding: 2rem 5%;
     text-align: center;
 }
 
-.character-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-    margin-top: 2rem;
-}
-
-/* Estilo de las Celdas (Cards) */
-.card {
-    height: 450px;
-    background-color: var(--card-bg);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    transition: transform 0.3s ease;
-}
-
-.card:hover {
-    transform: scale(1.05);
-    border: 1px solid var(--portal-green);
-}
-
-.card h3 {
-    margin: 15px 0;
-    color: var(--portal-green);
-}
-
-.card img {
+/* Estilos para Alertas */
+.messages-container {
     width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* Botones de acción */
-.button-group {
     display: flex;
-    padding: 15px;
-    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2rem;
 }
 
-.btn {
-    flex: 1;
-    padding: 8px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: opacity 0.2s;
-}
-
-.edit {
-    background-color: #00b0c8;
-    color: white;
-}
-
-.delete {
-    background-color: var(--danger-red);
-    color: white;
-}
-
-.btn:hover {
-    opacity: 0.8;
-}
-
-.actions-bar {
-    margin-bottom: 30px;
-}
-
-.btn-portal {
-    background-color: transparent;
-    color: var(--portal-green);
-    border: 2px solid var(--portal-green);
-    padding: 12px 24px;
-    font-size: 1rem;
+.alert {
+    padding: 1rem 2rem;
+    border-radius: 8px;
     font-weight: bold;
     text-transform: uppercase;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 10px rgba(151, 206, 76, 0.2);
+    letter-spacing: 1px;
+    border: 2px solid;
+    margin-bottom: 10px;
+    background: rgba(0, 0, 0, 0.4); /* Fondo oscuro para que resalte el neón */
 }
 
-.btn-portal:hover {
-    background-color: var(--portal-green);
-    color: var(--dark-bg);
-    box-shadow: 0 0 20px rgba(151, 206, 76, 0.6);
+/* Color para Success (Crear/Editar) */
+.alert-success {
+    color: var(--portal-green) !important;
+    border-color: var(--portal-green) !important;
+    box-shadow: 0 0 15px rgba(151, 206, 76, 0.4);
+}
+
+/* Error: Para Eliminar */
+.alert-error, .alert-danger {
+    color: var(--danger-red) !important;
+    border-color: var(--danger-red) !important;
+    box-shadow: 0 0 15px rgba(255, 68, 68, 0.4);
 }

@@ -41,11 +41,18 @@ class Character (models.Model):
         choices=GENDER_CHOICES,
         verbose_name="Género"
     )
-    image = models.URLField(
+    image_url = models.URLField(
         max_length=250,
-        verbose_name="Imagen",
+        verbose_name="URL de la Imagen",
         blank=True,
         null=True
+    )
+
+    image_file = models.ImageField(
+        upload_to='characters/',
+        verbose_name="Archivo de la Imagen",
+        null=True,
+        blank=True
     )
 
     # Auxiliaries
@@ -63,6 +70,7 @@ class Character (models.Model):
         verbose_name="Origen",
         on_delete=models.SET_NULL,
         null=True,
+        blank=True,
         related_name="get_characters_from_location"
     )
     location = models.ForeignKey(
